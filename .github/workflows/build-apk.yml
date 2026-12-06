@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Descargar código del repositorio
+    - name: Descargar codigo del repositorio
       uses: actions/checkout@v4
 
     - name: Configurar Java 17
@@ -24,11 +24,13 @@ jobs:
       with:
         gradle-version: '8.7'
 
-    - name: Compilar APK Debug
-      run: gradle assembleDebug
+    - name: Descomprimir proyecto y compilar APK
+      run: |
+        unzip -o TuEmpleo-VillaClara-v1.1.zip
+        gradle assembleDebug
 
     - name: Subir APK listo para descargar
       uses: actions/upload-artifact@v4
       with:
-        name: TuEmpleo-v1.1-Debug
+        name: TuEmpleo-VillaClara-v1.1
         path: app/build/outputs/apk/debug/app-debug.apk
